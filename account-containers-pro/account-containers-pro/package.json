@@ -1,0 +1,46 @@
+{
+  "name": "account-containers-pro",
+  "productName": "Account Containers Pro",
+  "version": "2.0.0",
+  "edition": "pro",
+  "description": "Account Containers Pro: every account in its own browser profile, plus command palette, pinned tabs, find in page, proxies, backup and more.",
+  "main": "main.js",
+  "author": "Account Containers",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win --publish never",
+    "test": "node tests/main.test.js"
+  },
+  "devDependencies": {
+    "electron": "^45.3.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.accountcontainers.pro",
+    "productName": "Account Containers Pro",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Network"
+    }
+  }
+}

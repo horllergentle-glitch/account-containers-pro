@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: http: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Account Containers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="side">
+      <div class="side-head">
+        <b id="sideTitle">My accounts</b>
+        <span class="side-btns">
+          <button id="btnNew" class="primary small" title="Add an account">+ New</button>
+          <button id="btnCollapse" class="small" title="Shrink / widen this panel (Ctrl+B)">⟨</button>
+        </span>
+      </div>
+      <input id="search" placeholder="Search accounts…">
+      <div id="accounts"></div>
+      <p id="emptyAcc" class="muted hidden">No accounts yet. Press “+ New”.</p>
+      <div class="side-foot"><button id="btnSettings" class="link">Settings</button><span id="edition" class="muted"></span></div>
+    </aside>
+    <div id="splitter" title="Drag to resize · double-click to shrink or widen"></div>
+    <section id="main">
+      <div id="tabbar"><div id="tabs"></div><button id="btnPlus" class="plus" title="New tab (Ctrl+T)">+</button></div>
+      <form id="toolbar">
+        <button type="button" id="back" title="Back">◀</button>
+        <button type="button" id="fwd" title="Forward">▶</button>
+        <button type="button" id="reload" title="Reload">⟳</button>
+        <input id="url" placeholder="Type a website or search…" spellcheck="false">
+        <button type="button" id="btnStar" class="pro hidden" title="Save this page as a shortcut for this account">☆</button>
+        <span id="badge" class="badge hidden"></span>
+      </form>
+      <div id="findbar" class="hidden">
+        <input id="findInput" placeholder="Find in page…" spellcheck="false">
+        <span id="findCount" class="muted"></span>
+        <button type="button" id="findPrev">↑</button><button type="button" id="findNext">↓</button><button type="button" id="findClose">✕</button>
+      </div>
+      <div id="stage"><div id="home" class="hidden"></div></div>
+    </section>
+  </div>
+
+  <div id="ctx" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+
+  <div id="palette" class="hidden">
+    <div class="palette-box">
+      <input id="palInput" placeholder="Type to open an account, a shortcut, a tab or a command…" spellcheck="false">
+      <div id="palList"></div>
+    </div>
+  </div>
+
+  <dialog id="dlgAccount">
+    <form id="formAccount" autocomplete="off">
+      <h3 id="dlgTitle">New account</h3>
+      <label>Label<input id="fName" placeholder="e.g. Work Gmail, Canva free 2" maxlength="40" required></label>
+      <label>Email or username (optional)<input id="fNote"></label>
+      <div class="label">Icon <span class="muted">(shown on every tab of this account)</span></div>
+      <div id="emojis" class="emojis"></div>
+      <label class="pro hidden">Group (optional, e.g. Work, Personal)<input id="fGroup" maxlength="30"></label>
+      <label class="pro hidden">Proxy for this account (optional, e.g. socks5://1.2.3.4:1080)<input id="fProxy" spellcheck="false"></label>
+      <label class="check" id="fGoogleRow"><input type="checkbox" id="fGoogle"> Add Google shortcuts (Gmail, Drive, Calendar, Docs, Sheets, Meet)</label>
+      <label>Shortcuts (one per line: <code>Label | website.com</code>)<textarea id="fSites" rows="3" placeholder="Canva | canva.com"></textarea></label>
+      <div class="label">Colour</div>
+      <div id="swatches" class="swatches"></div>
+      <div class="row"><button type="submit" class="primary">Save</button><button type="button" id="cancelAccount">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgSettings">
+    <h3>Settings</h3>
+    <label>Put background tabs to sleep after
+      <select id="sSleep">
+        <option value="0">Never</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
+        <option value="45">45 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option>
+      </select>
+    </label>
+    <p class="muted">Sleeping tabs free memory so the computer stays fast. You stay logged in, and the tab reloads when you click it. Tabs playing sound never sleep.</p>
+    <div class="pro hidden">
+      <label>Theme
+        <select id="sTheme"><option value="dark">Dark</option><option value="light">Light</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="sStartup"> Start with Windows</label>
+      <div class="row wrap">
+        <button type="button" id="btnExport">Export accounts…</button>
+        <button type="button" id="btnImport">Import accounts…</button>
+        <button type="button" id="btnImportStd">Import from standard app</button>
+        <button type="button" id="btnFolder">Open data folder</button>
+      </div>
+      <p class="muted">Exports contain your account list and shortcuts, not passwords. Logins live in the data folder.</p>
+    </div>
+    <div class="row"><button id="closeSettings" class="primary">Done</button></div>
+  </dialog>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
