@@ -10,13 +10,29 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
+      # Finds the app folder wherever it was uploaded (repository root or inside a sub-folder).
+      - name: Find the app folder
+        shell: pwsh
+        run: |
+          $p = Get-ChildItem -Recurse -Filter package.json | Where-Object { $_.FullName -notmatch 'node_modules' } | Select-Object -First 1
+          if (-not $p) { throw "package.json was not found in this repository. Upload the files that are INSIDE the account-containers-pro folder (not the zip file)." }
+          $dir = $p.DirectoryName -replace '\\','/'
+          Write-Host "App folder: $dir"
+          "APP_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - run: npm install
+        working-directory: ${{ env.APP_DIR }}
+
       - run: npm run dist:win
+        working-directory: ${{ env.APP_DIR }}
+
       - uses: actions/upload-artifact@v4
         with:
           name: Account-Containers-Pro-Installer
-          path: dist/*.exe
+          path: ${{ env.APP_DIR }}/dist/*.exe
           if-no-files-found: error
